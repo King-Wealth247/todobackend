@@ -8,9 +8,11 @@ WORKDIR /app
 
 # Install Python & Alpine build essentials, create venv, and install requirements
 COPY src/requirements.txt .
-RUN apk add --no-cache python3 py3-pip gcc musl-dev libffi-dev postgresql-dev mariadb-connector-c-dev && \
-    python3 -m venv /opt/venv && \
-    pip install --no-cache-dir -r requirements.txt gunicorn
+
+RUN apk add --no-cache python3 py3-pip gcc musl-dev libffi-dev postgresql-dev mariadb-connector-c-dev
+
+RUN python3 -m venv /opt/venv && \
+    /opt/venv/bin/pip install --no-cache-dir -r requirements.txt gunicorn
 
 # Copy Django project code from src/
 COPY src/ .
